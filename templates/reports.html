@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Отчёты{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Отчёты</h2>
+
+<h4>Группы и количество студентов</h4>
+{% if counts %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Группа</th>
+            <th>Специальность</th>
+            <th class="text-end">Студентов</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in counts %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td class="text-end">{{ row[2] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">Нет данных</p>
+{% endif %}
+
+<hr>
+
+<h4>Все группы</h4>
+{% if groups %}
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Код</th>
+            <th>Специальность</th>
+            <th>Курс</th>
+            <th>Год</th>
+            <th>Куратор</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in groups %}
+        <tr>
+            <td>{{ g[0] }}</td>
+            <td>{{ g[1] }}</td>
+            <td>{{ g[2] }}</td>
+            <td>{{ g[3] }}</td>
+            <td>{{ g[4] }}</td>
+            <td>{{ g[5] or '—' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">Групп нет</p>
+{% endif %}
+{% endblock %}

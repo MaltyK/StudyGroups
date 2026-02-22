@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ title }}</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Код группы (ИС-26 и т.п.)</label>
+        <input type="text" name="name" class="form-control" value="{{ group[1] if group else '' }}" required maxlength="10">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Специальность</label>
+        <input type="text" name="specialty" class="form-control" value="{{ group[2] if group else '' }}" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Курс</label>
+            <select name="course" class="form-select" required>
+                {% for i in range(1,5) %}
+                <option value="{{i}}" {% if group and group[3]==i %}selected{% endif %}>{{i}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Год набора</label>
+            <input type="number" name="enrollment_year" class="form-control" min="2000" max="2100"
+                   value="{{ group[4] if group else '2024' }}" required>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Куратор (можно пусто)</label>
+        <input type="text" name="curator" class="form-control" value="{{ group[5] if group else '' }}">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('groups') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

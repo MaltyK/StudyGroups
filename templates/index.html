@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Информационная система</h1>
+    <p class="lead">Управление учебными группами и студентами</p>
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-3"><a href="{{ url_for('groups') }}" class="btn btn-primary btn-lg w-100">Группы</a></div>
+        <div class="col-md-3"><a href="{{ url_for('students') }}" class="btn btn-primary btn-lg w-100">Студенты</a></div>
+        <div class="col-md-3"><a href="{{ url_for('reports') }}" class="btn btn-primary btn-lg w-100">Отчёты</a></div>
+    </div>
+</div>
+{% endblock %}
